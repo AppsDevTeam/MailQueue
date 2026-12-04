@@ -147,3 +147,7 @@ adtMailQueue:
     backgroundQueueCallbackName: mailSending
 ```
 
+
+## Compatibility
+
+Supports `adt/background-queue` 4.22+ and 5.x. Jobs are published with named arguments (`parameters`, `priority`), so the default uniqueness mode (not unique / `ModeEnum::NORMAL`) is used in both versions.

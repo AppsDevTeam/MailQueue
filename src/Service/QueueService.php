@@ -127,7 +127,11 @@ class QueueService {
 		$this->em->persist($entry);
 		$this->flushEntry($entry);
 
-		$this->backgroundQueueService->publish($this->backgroundQueueCallbackName, [$entry->getId()], null, null, false, null, $backgroundQueuePriority);
+		$this->backgroundQueueService->publish(
+			$this->backgroundQueueCallbackName,
+			parameters: [$entry->getId()],
+			priority: $backgroundQueuePriority
+		);
 
 		return $entry;
 	}
